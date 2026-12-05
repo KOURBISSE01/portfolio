@@ -1,343 +1,340 @@
 import Header from "./components/Header";
 import Reveal from "./components/Reveal";
 import ProjectCard from "./components/ProjectCard";
+import MarqueeBanner from "./components/MarqueeBanner";
 import Icon from "./components/Icon";
+import { profile, achievements, skillGroups, projects } from "./data/portfolio";
 
-const PROJECTS = [
-  {
-    title: "NutriVision — AI Nutrition Assistant",
-    subtitle: "Build with Gemma Hackathon 2026 · 🥈 2nd place",
-    featured: true,
-    image: "projects/nutrivision.svg",
-    tags: ["Hackathon", "GenAI", "Computer Vision", "Agents"],
-    description:
-      "AI nutrition assistant that analyzes food photos, detects Moroccan dishes with YOLOv8 (70 dishes), provides nutritional analysis via Gemma 4B, and generates personalized recommendations and meal plans based on health conditions.",
-    points: [
-      "Multi-agent architecture (vision, RAG, nutrition, supervisor)",
-      "MFOOD YOLOv8 detection + Gemma LLM analysis",
-      "RAG with ChromaDB · React + Vite frontend · Flask backend · Firebase",
-    ],
-    link: "https://github.com/BLD933/NutriVision",
+const PROJECT_MEDIA = {
+  nutrivision: {
+    src: "projects/nutrivision.webp",
+    alt: "Capture de la démonstration de NutriVision, assistant nutritionnel IA",
+    caption: "Capture de la démonstration du projet",
   },
-  {
-    title: "Air Quality Prediction — LSTM",
-    image: "projects/air-quality.svg",
-    tags: ["Deep Learning", "LSTM", "Forecasting"],
-    description:
-      "LSTM model predicting PM2.5 concentrations in Delhi from environmental time series, with MICE imputation and AQI alert system.",
-    link: "https://github.com/KOURBISSE01/Pr-diction-de-la-Qualit-de-l-Air-par-Deep-Learning",
+  lunapole: {
+    src: "projects/lunapole.webp",
+    alt: "Carte du pôle Sud lunaire issue du projet LUNAPOLE",
+    caption:
+      "Carte d’illumination du pôle Sud lunaire · profil démo (365,25 jours)",
   },
-  {
-    title: "WhatsApp Intelligent Chatbot — FSBM",
-    image: "projects/whatsapp-bot.svg",
-    tags: ["Rasa", "RAG", "Groq"],
-    description:
-      "University chatbot based on Rasa, RAG pipeline (ChromaDB, sentence-transformers) and Groq, answering academic questions.",
-    link: "https://github.com/KOURBISSE01/Chatbot-Intelligent-WhatsApp-FSBM",
-  },
-  {
-    title: "RPA Automation WhatsApp Bot",
-    image: "projects/rpa-bot.svg",
-    tags: ["RPA", "Selenium", "Pandas"],
-    description:
-      "Python automation (Selenium + Pandas) for bulk personalized message sending of convocations integrated into a club's recruitment flow.",
-    link: "https://github.com/KOURBISSE01/Automatisation-RPA-Bot-WhatsApp",
-  },
-  {
-    title: "Mobile App — Event Management",
-    image: "projects/event-app.svg",
-    tags: ["Flutter", "Firebase", "QR Code"],
-    description:
-      "Flutter + Firebase mobile application with QR Code generation and scanning for event presence management.",
-    link: "https://github.com/KOURBISSE01/Application-Mobile-de-Gestion-venementielle",
-  },
-];
+};
 
-const SKILLS = [
-  {
-    icon: "brain",
-    title: "AI & ML",
-    items: ["Machine Learning", "Deep Learning", "LSTM", "TensorFlow", "Scikit-learn", "RAG", "Computer Vision", "LLM"],
-  },
-  {
-    icon: "code",
-    title: "Languages",
-    items: ["Python", "Java", "Kotlin", "C / C++", "JavaScript", "SQL"],
-  },
-  {
-    icon: "chart",
-    title: "Data",
-    items: ["NumPy", "Pandas", "Matplotlib", "Power BI", "Data Cleaning", "Data Viz"],
-  },
-  {
-    icon: "wrench",
-    title: "Tools",
-    items: ["Flutter", "Firebase", "Oracle SQL", "Selenium", "Git", "Linux"],
-  },
-];
-
-const SOCIALS = [
-  {
-    name: "GitHub",
-    label: "@KOURBISSE01",
-    href: "https://github.com/KOURBISSE01",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.67.41.35.78 1.06.78 2.15v3.18c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-    ),
-  },
-  {
-    name: "Email",
-    label: "Aymane.kourbisse@gmail.com",
-    href: "mailto:Aymane.kourbisse@gmail.com",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-    ),
-  },
-  {
-    name: "LinkedIn",
-    label: "in/kourbisse",
-    href: "https://www.linkedin.com/in/aymane-kourbisse",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-    ),
-  },
-];
-
-function Heading({ num, children }) {
+function SectionHeading({ number, label, title, children }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="h-px w-8 bg-brand/60" aria-hidden="true" />
-      <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-medium">
-        <span className="text-brand">{num}.</span> {children}
-      </h2>
+    <div className="section-heading">
+      <p className="eyebrow">
+        <span>{number} /</span> {label}
+      </p>
+      <h2>{title}</h2>
+      {children && <p className="section-intro">{children}</p>}
     </div>
   );
 }
 
 export default function App() {
   return (
-    <div className="relative min-h-screen">
-      <div className="dots-bg" aria-hidden="true" />
+    <>
+      <a className="skip-link" href="#main">
+        Aller au contenu
+      </a>
       <Header />
-
-      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-24">
-        {/* HERO */}
-        <section id="home" className="flex min-h-screen flex-col items-center justify-center text-center">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              Open to AI internship & work-study opportunities
-            </span>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-8 text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-              Aymane KOURBISSE
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-5 max-w-xl text-lg text-neutral-weak md:text-xl">
-              AI & Applications Developer building with{" "}
-              <span className="font-semibold text-neutral-strong">Machine Learning</span>,{" "}
-              <span className="font-semibold text-neutral-strong">GenAI</span> and{" "}
-              <span className="font-semibold text-neutral-strong">AI Agents</span> — turning data into
-              decisions.
-            </p>
-          </Reveal>
-          <Reveal delay={240}>
-            <div className="mt-10">
-              <a
-                href="#about"
-                className="group inline-flex items-center gap-3 rounded-full border border-border bg-surface py-2 pl-2 pr-5 text-sm font-medium shadow-sm transition-all hover:border-brand/50 hover:shadow-md"
-              >
-                <img
-                  src="profile.png"
-                  alt="Aymane KOURBISSE"
-                  className="h-9 w-9 rounded-full object-cover ring-1 ring-border"
-                />
-                About me
-                <span className="transition-transform duration-300 group-hover:translate-x-1 text-brand" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ABOUT */}
-        <section id="about" className="pt-16">
-          <Reveal>
-            <Heading num="01">About</Heading>
-          </Reveal>
-          <Reveal delay={60}>
-            <div className="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:items-start">
-              <img
-                src="profile.png"
-                alt="Aymane KOURBISSE"
-                className="h-44 w-44 shrink-0 rounded-card object-cover shadow-lg ring-1 ring-border sm:h-52 sm:w-52"
-              />
-              <p className="max-w-xl text-lg leading-relaxed text-neutral-medium">
-                Junior AI developer specialized in{" "}
-                <span className="font-semibold text-neutral-strong">Artificial Intelligence, Machine Learning and GenAI</span>,
-                with practical experience in <span className="font-semibold text-neutral-strong">RAG, LLM, Computer Vision</span>{" "}
-                and AI agent development. Currently head of the IT cell at the Club des Jeunes Motivés.
+      <main id="main">
+        <section id="home" className="hero" aria-labelledby="hero-title">
+          <div className="hero-grid container">
+            <Reveal className="hero-copy">
+              <p className="eyebrow hero-name">
+                {profile.name} <span>· Casablanca, Maroc</span>
               </p>
-            </div>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[
-              { icon: "target", title: "Objective", desc: "Contributing to innovative AI solutions in an internship or work-study role." },
-              { icon: "graduation", title: "Education", desc: "Excellence License in AI — FS Ben M'Sik. DEUG in Software Development." },
-              { icon: "zap", title: "Activities", desc: "Head of IT at Club des Jeunes Motivés. Creative, independent, team player." },
-            ].map((c, i) => (
-              <Reveal key={c.title} delay={i * 80}>
-                <div className="flex h-full flex-col gap-2 rounded-card border border-border bg-surface p-5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand">
-                    <Icon name={c.icon} className="h-5 w-5" />
-                  </span>
-                  <h3 className="font-semibold">{c.title}</h3>
-                  <p className="text-sm leading-relaxed text-neutral-weak">{c.desc}</p>
-                </div>
-              </Reveal>
+              <h1 id="hero-title">
+                Du modèle<span>à l’application.</span>
+              </h1>
+              <p className="hero-role">
+                Développeur <strong>IA & applications</strong>
+              </p>
+              <p className="hero-description">
+                Machine Learning, GenAI et systèmes multi-agents. Je relie les
+                données, les modèles et les interfaces pour construire des
+                solutions utiles.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#projects">
+                  Explorer mes projets <span aria-hidden="true">↗</span>
+                </a>
+                <a className="button button-secondary" href="#contact">
+                  Me contacter <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p className="availability">
+                <span className="status-dot" aria-hidden="true" /> À la
+                recherche d’un stage ou d’une alternance en IA
+              </p>
+            </Reveal>
+            <Reveal className="hero-portrait" delay={160}>
+              <div className="portrait-orbit" aria-hidden="true" />
+              <div className="portrait-image">
+                <img
+                  src="profile-portrait.webp"
+                  alt="Portrait d’Aymane KOURBISSE"
+                  width="720"
+                  height="960"
+                  fetchPriority="high"
+                />
+              </div>
+              <span className="portrait-tag portrait-tag-top">
+                <Icon name="brain" /> AI Agents
+              </span>
+              <span className="portrait-tag portrait-tag-side">
+                <Icon name="code" /> Web & mobile
+              </span>
+              <div className="portrait-caption">
+                <span className="status-dot" aria-hidden="true" />
+                <span>
+                  Étudiant en <strong>Master d’Excellence en IA</strong>
+                </span>
+              </div>
+              <span className="portrait-coordinate" aria-hidden="true">
+                IA · WEB · MOBILE
+              </span>
+            </Reveal>
+          </div>
+          <div
+            className="hero-highlights container"
+            aria-label="Hackathons et expériences marquantes"
+          >
+            {achievements.map((item) => (
+              <a
+                key={item.projectId}
+                href={`#project-${item.projectId}`}
+                className="highlight-link"
+                aria-label={`${item.eyebrow} : ${item.title}. ${item.description}`}
+              >
+                <span className="eyebrow">{item.eyebrow}</span>
+                <strong>{item.title}</strong>
+                <span className="highlight-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             ))}
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section id="skills" className="pt-24">
+        <MarqueeBanner />
+
+        <section
+          id="projects"
+          className="section container"
+          aria-labelledby="projects-title"
+        >
           <Reveal>
-            <Heading num="02">Skills</Heading>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {SKILLS.map((s, i) => (
-                <Reveal key={s.title} delay={i * 80}>
-                  <div className="h-full rounded-card border border-border bg-surface p-5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-brand">
-                        <Icon name={s.icon} className="h-4.5 w-4.5" />
-                      </span>
-                      <h3 className="font-semibold">{s.title}</h3>
-                    </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {s.items.map((tag) => (
-                        <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-neutral-medium">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+            <SectionHeading
+              number="01"
+              label="Projets sélectionnés"
+              title={
+                <span id="projects-title">
+                  Construire. Expérimenter.
+                  <br />
+                  <span className="accent-text">Résoudre.</span>
+                </span>
+              }
+            >
+              De la vision par ordinateur à l’exploration lunaire : des projets
+              dont tu peux explorer le code et l’architecture.
+            </SectionHeading>
+          </Reveal>
+          <div className="featured-projects">
+            {projects
+              .filter((project) => project.featured)
+              .map((project, index) => (
+                <Reveal
+                  key={project.id}
+                  className={`featured-wrapper featured-wrapper-${index}`}
+                  delay={index === 0 ? 0 : 80}
+                >
+                  <ProjectCard
+                    project={project}
+                    media={PROJECT_MEDIA[project.id]}
+                  />
                 </Reveal>
               ))}
-            </div>
-          </Reveal>
+          </div>
+          <div className="archive-heading">
+            <h3>Autres explorations</h3>
+            <span>Data, automatisation & applications</span>
+          </div>
+          <div className="project-archive">
+            {projects
+              .filter((project) => !project.featured)
+              .map((project, index) => (
+                <Reveal key={project.id} delay={(index % 2) * 60}>
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
+          </div>
         </section>
 
-        {/* PROJECTS */}
-        <section id="projects" className="pt-24">
-          <Reveal>
-            <Heading num="03">Selected work</Heading>
-          </Reveal>
-
-          {PROJECTS.filter((p) => p.featured).map((p, i) => (
-            <Reveal key={p.title} delay={i * 100}>
-              <article className="mt-8 overflow-hidden rounded-card border border-brand/40 bg-surface">
-                <div className="relative aspect-[16/8] w-full overflow-hidden md:aspect-[16/7]">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-                    Featured work
+        <section
+          id="about"
+          className="about-section"
+          aria-labelledby="about-title"
+        >
+          <div className="container about-grid">
+            <Reveal>
+              <SectionHeading
+                number="02"
+                label="Parcours"
+                title={
+                  <span id="about-title">
+                    Curieux de comprendre.
+                    <br />
+                    <span className="accent-text">Motivé pour créer.</span>
                   </span>
-                  {p.tags.map((t) => (
-                    <span key={t} className="rounded-full border border-border px-2.5 py-0.5 text-xs text-neutral-medium">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="mt-4 text-2xl font-bold tracking-tight">{p.title}</h3>
-                <p className="mt-1 text-sm font-mono text-brand">{p.subtitle}</p>
-                <p className="mt-4 leading-relaxed text-neutral-medium">{p.description}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-neutral-medium">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-medium transition-colors hover:border-brand/50 hover:text-brand"
-                >
-                  View source
-                  <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </a>
-                </div>
-              </article>
+                }
+              />
+              <p className="about-description">{profile.description}</p>
+              <div className="community-note">
+                <Icon name="zap" />
+                <p>
+                  Responsable de la cellule IT au{" "}
+                  <strong>Club des Jeunes Motivés</strong>. J’aime travailler en
+                  équipe et relier l’IA, le web et le mobile.
+                </p>
+              </div>
             </Reveal>
-          ))}
+            <Reveal delay={100}>
+              <ol className="education-list" aria-label="Formation">
+                <li>
+                  <span className="education-marker" aria-hidden="true" />
+                  <p className="eyebrow">Formation actuelle</p>
+                  <h3>Master d’Excellence en IA</h3>
+                  <p>Première année · Intelligence Artificielle</p>
+                  <span className="education-badge">En cours</span>
+                </li>
+                <li>
+                  <span className="education-marker" aria-hidden="true" />
+                  <p className="eyebrow">Diplôme obtenu</p>
+                  <h3>Licence d’Excellence en IA</h3>
+                  <p>Faculté des Sciences Ben M’Sik · Casablanca</p>
+                </li>
+                <li>
+                  <span className="education-marker" aria-hidden="true" />
+                  <p className="eyebrow">Fondations</p>
+                  <h3>DEUG en développement logiciel</h3>
+                  <p>Programmation et développement d’applications</p>
+                </li>
+              </ol>
+            </Reveal>
+          </div>
+        </section>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {PROJECTS.filter((p) => !p.featured).map((p, i) => (
-              <Reveal key={p.title} delay={i * 80}>
-                <ProjectCard project={p} />
+        <section
+          id="skills"
+          className="section container"
+          aria-labelledby="skills-title"
+        >
+          <Reveal>
+            <SectionHeading
+              number="03"
+              label="Stack technique"
+              title={
+                <span id="skills-title">
+                  Les outils derrière
+                  <br />
+                  <span className="accent-text">les idées.</span>
+                </span>
+              }
+            >
+              Une approche transversale : préparer les données, concevoir les
+              modèles et développer l’application qui les rend accessibles.
+            </SectionHeading>
+          </Reveal>
+          <div className="skills-grid">
+            {skillGroups.map((group, index) => (
+              <Reveal key={group.title} delay={(index % 2) * 70}>
+                <article className="skill-card">
+                  <div className="skill-heading">
+                    <Icon name={group.icon} />
+                    <h3>{group.title}</h3>
+                  </div>
+                  <ul className="tags">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
               </Reveal>
             ))}
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="pt-24">
-          <Reveal>
-            <Heading num="04">Contact</Heading>
-            <p className="mt-6 text-lg text-neutral-medium">
-              I'm open to <span className="font-semibold text-neutral-strong">internship and work-study</span> opportunities
-              in AI. Let's build something smart together.
-            </p>
-            <div className="mt-8 flex flex-col gap-3">
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener"
-                  className="group flex items-center justify-between rounded-card border border-border bg-surface px-5 py-4 transition-colors hover:border-brand/50"
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-faint/50 text-neutral-medium transition-colors group-hover:bg-brand-soft group-hover:text-brand">
-                      {s.icon}
-                    </span>
-                    <span className="font-medium">{s.name}</span>
-                  </span>
-                  <span className="text-sm text-neutral-weak">{s.label}</span>
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-
-        {/* FOOTER */}
-        <footer className="mt-24 border-t border-border pt-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-            <p className="text-neutral-weak">
-              © {new Date().getFullYear()} Aymane KOURBISSE
-            </p>
-            <div className="flex items-center gap-4">
-              <span className="inline-flex items-center gap-1.5 text-neutral-weak">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Available for work
-              </span>
-              <a href="mailto:Aymane.kourbisse@gmail.com" className="text-neutral-medium transition-colors hover:text-brand">
-                Get in touch →
+        <section
+          id="contact"
+          className="contact-section"
+          aria-labelledby="contact-title"
+        >
+          <div className="container">
+            <Reveal>
+              <p className="eyebrow">
+                <span>04 /</span> Et la suite ?
+              </p>
+              <h2 id="contact-title">
+                Ton prochain projet.
+                <br />
+                <span className="accent-text">Notre prochain échange.</span>
+              </h2>
+              <p className="contact-intro">
+                Un stage, une alternance ou une opportunité en développement IA
+                & applications ? Parlons de ce que nous pourrions construire
+                ensemble.
+              </p>
+              <a className="contact-email" href={`mailto:${profile.email}`}>
+                <span>{profile.email}</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </div>
+              <div className="contact-bottom">
+                <p>
+                  <span className="status-dot" aria-hidden="true" />{" "}
+                  {profile.location}
+                </p>
+                <div className="social-links">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </footer>
+        </section>
       </main>
-    </div>
+      <footer className="site-footer container">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <p>
+          Adapté de{" "}
+          <a
+            href="https://github.com/zickrian/motionfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MotionFolio
+          </a>{" "}
+          · MIT
+        </p>
+        <a className="back-to-top" href="#home">
+          Retour en haut <span aria-hidden="true">↑</span>
+        </a>
+      </footer>
+    </>
   );
 }

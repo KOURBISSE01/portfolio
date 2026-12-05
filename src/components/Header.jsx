@@ -1,67 +1,115 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Work" },
+  { id: "projects", label: "Projets" },
+  { id: "about", label: "Parcours" },
+  { id: "skills", label: "Stack" },
   { id: "contact", label: "Contact" },
 ];
 
 function Header() {
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
+  const menu = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const sections = NAV.map((n) => document.getElementById(n.id)).filter(Boolean);
-      const scrollPos = window.scrollY + 160;
-      let current = "";
-      for (const s of sections) {
-        if (s.offsetTop <= scrollPos) current = s.id;
-      }
-      setActive(current);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-12% 0px -60% 0px" },
+    );
+    for (const item of NAV) {
+      const section = document.getElementById(item.id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
   }, []);
 
-  const scrollTo = (e, id) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector("a")?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <nav className="w-full max-w-md sm:max-w-lg">
-        <div className="flex items-center justify-between gap-2 rounded-full border border-border bg-surface/80 p-1.5 pl-4 shadow-lg backdrop-blur-xl">
-          <a
-            href="#home"
-            onClick={(e) => scrollTo(e, "home")}
-            className="whitespace-nowrap text-sm font-semibold tracking-tight"
-          >
-            Aymane KOURBISSE<span className="text-brand">.</span>
+    <header className="site-header">
+      <nav
+        className="header-inner container"
+        aria-label="Navigation principale"
+      >
+        <a
+          className="wordmark"
+          href="#home"
+          aria-label="Aymane KOURBISSE — accueil"
+          onClick={() => setOpen(false)}
+        >
+          <span className="monogram">
+            AK<span>_</span>
+          </span>
+          <span className="wordmark-name">
+            AYMANE KOURBISSE<span>IA & APPLICATIONS</span>
+          </span>
+        </a>
+        <ul className="desktop-nav">
+          {NAV.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="header-actions">
+          <a className="header-availability" href="#contact">
+            <span className="status-dot" aria-hidden="true" /> Disponible
           </a>
-          <ul className="flex items-center gap-1">
-            {NAV.map((n) => (
-              <li key={n.id}>
+          <ThemeToggle />
+          <button
+            ref={menuButton}
+            className="menu-toggle"
+            type="button"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            <span aria-hidden="true">{open ? "×" : "☰"}</span>
+          </button>
+        </div>
+        <div
+          ref={menu}
+          id="mobile-navigation"
+          className="mobile-nav"
+          hidden={!open}
+        >
+          <ul>
+            {NAV.map((item) => (
+              <li key={item.id}>
                 <a
-                  href={`#${n.id}`}
-                  onClick={(e) => scrollTo(e, n.id)}
-                  className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-                    active === n.id
-                      ? "bg-neutral-faint/70 text-neutral-strong"
-                      : "text-neutral-weak hover:text-neutral-strong"
-                  }`}
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? "location" : undefined}
+                  onClick={() => setOpen(false)}
                 >
-                  {n.label}
+                  {item.label}
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
-            <li className="pl-1">
-              <span className="mx-1 h-5 w-px bg-neutral-faint" aria-hidden="true" />
-              <ThemeToggle />
-            </li>
           </ul>
         </div>
       </nav>
