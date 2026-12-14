@@ -55,12 +55,8 @@ function Header() {
           aria-label="Aymane KOURBISSE — accueil"
           onClick={() => setOpen(false)}
         >
-          <span className="monogram">
-            AK<span>_</span>
-          </span>
-          <span className="wordmark-name">
-            AYMANE KOURBISSE<span>IA & APPLICATIONS</span>
-          </span>
+          <img src="cat.svg" width="38" height="38" alt="" />
+          <span>AK<span className="accent-text">_</span></span>
         </a>
         <ul className="desktop-nav">
           {NAV.map((item) => (

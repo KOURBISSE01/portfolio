@@ -19,14 +19,13 @@ const PROJECT_MEDIA = {
   },
 };
 
-function SectionHeading({ number, label, title, children }) {
+function SectionHeading({ number, label, title }) {
   return (
     <div className="section-heading">
       <p className="eyebrow">
         <span>{number} /</span> {label}
       </p>
       <h2>{title}</h2>
-      {children && <p className="section-intro">{children}</p>}
     </div>
   );
 }
@@ -41,61 +40,21 @@ export default function App() {
       <main id="main">
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="hero-grid container">
-            <Reveal className="hero-copy">
-              <p className="eyebrow hero-name">
-                {profile.name} <span>· Casablanca, Maroc</span>
-              </p>
-              <h1 id="hero-title">
-                Du modèle<span>à l’application.</span>
-              </h1>
-              <p className="hero-role">
-                Développeur <strong>IA & applications</strong>
-              </p>
-              <p className="hero-description">
-                Machine Learning, GenAI et systèmes multi-agents. Je relie les
-                données, les modèles et les interfaces pour construire des
-                solutions utiles.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#projects">
-                  Explorer mes projets <span aria-hidden="true">↗</span>
-                </a>
-                <a className="button button-secondary" href="#contact">
-                  Me contacter <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <p className="availability">
-                <span className="status-dot" aria-hidden="true" /> À la
-                recherche d’un stage ou d’une alternance en IA
-              </p>
-            </Reveal>
-            <Reveal className="hero-portrait" delay={160}>
-              <div className="portrait-orbit" aria-hidden="true" />
-              <div className="portrait-image">
-                <img
-                  src="profile-portrait.webp"
-                  alt="Portrait d’Aymane KOURBISSE"
-                  width="720"
-                  height="960"
-                  fetchPriority="high"
-                />
-              </div>
-              <span className="portrait-tag portrait-tag-top">
-                <Icon name="brain" /> AI Agents
-              </span>
-              <span className="portrait-tag portrait-tag-side">
-                <Icon name="code" /> Web & mobile
-              </span>
-              <div className="portrait-caption">
-                <span className="status-dot" aria-hidden="true" />
-                <span>
-                  Étudiant en <strong>Master d’Excellence en IA</strong>
-                </span>
-              </div>
-              <span className="portrait-coordinate" aria-hidden="true">
-                IA · WEB · MOBILE
-              </span>
-            </Reveal>
+            <div className="studio">
+              <img src="casablanca.svg" width="1152" height="344" fetchPriority="high"
+                alt="Mon bureau en pixel art face à la mosquée Hassan II et à l’Atlantique au crépuscule" />
+            </div>
+            <p className="eyebrow hero-name">{profile.location}</p>
+            <h1 id="hero-title">Aymane <span>Kourbisse</span></h1>
+            <p className="hero-role">Développeur IA <span>+</span> Web <span>+</span> Mobile</p>
+            <p className="hero-description">
+              En <strong>Master d’Excellence en IA</strong>, je cherche un stage ou une alternance en IA appliquée.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">Mes projets <span aria-hidden="true">↓</span></a>
+              <a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a className="button" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <div
             className="hero-highlights container"
@@ -128,18 +87,9 @@ export default function App() {
           <Reveal>
             <SectionHeading
               number="01"
-              label="Projets sélectionnés"
-              title={
-                <span id="projects-title">
-                  Construire. Expérimenter.
-                  <br />
-                  <span className="accent-text">Résoudre.</span>
-                </span>
-              }
-            >
-              De la vision par ordinateur à l’exploration lunaire : des projets
-              dont tu peux explorer le code et l’architecture.
-            </SectionHeading>
+              label="Sélection"
+              title={<span id="projects-title">Mes projets</span>}
+            />
           </Reveal>
           <div className="featured-projects">
             {projects
@@ -147,8 +97,7 @@ export default function App() {
               .map((project, index) => (
                 <Reveal
                   key={project.id}
-                  className={`featured-wrapper featured-wrapper-${index}`}
-                  delay={index === 0 ? 0 : 80}
+                  delay={index * 60}
                 >
                   <ProjectCard
                     project={project}
@@ -181,16 +130,13 @@ export default function App() {
             <Reveal>
               <SectionHeading
                 number="02"
-                label="Parcours"
-                title={
-                  <span id="about-title">
-                    Curieux de comprendre.
-                    <br />
-                    <span className="accent-text">Motivé pour créer.</span>
-                  </span>
-                }
+                label="À propos"
+                title={<span id="about-title">Mon parcours</span>}
               />
-              <p className="about-description">{profile.description}</p>
+              <div className="about-profile">
+                <img src="profile-portrait.webp" alt="Portrait d’Aymane KOURBISSE" width="144" height="192" loading="lazy" />
+                <p>{profile.description}</p>
+              </div>
               <div className="community-note">
                 <Icon name="zap" />
                 <p>
@@ -235,17 +181,8 @@ export default function App() {
             <SectionHeading
               number="03"
               label="Stack technique"
-              title={
-                <span id="skills-title">
-                  Les outils derrière
-                  <br />
-                  <span className="accent-text">les idées.</span>
-                </span>
-              }
-            >
-              Une approche transversale : préparer les données, concevoir les
-              modèles et développer l’application qui les rend accessibles.
-            </SectionHeading>
+              title={<span id="skills-title">Mes outils</span>}
+            />
           </Reveal>
           <div className="skills-grid">
             {skillGroups.map((group, index) => (
@@ -276,15 +213,9 @@ export default function App() {
               <p className="eyebrow">
                 <span>04 /</span> Et la suite ?
               </p>
-              <h2 id="contact-title">
-                Ton prochain projet.
-                <br />
-                <span className="accent-text">Notre prochain échange.</span>
-              </h2>
+              <h2 id="contact-title">Restons en contact</h2>
               <p className="contact-intro">
-                Un stage, une alternance ou une opportunité en développement IA
-                & applications ? Parlons de ce que nous pourrions construire
-                ensemble.
+                Une idée de projet ou une offre de stage ou d’alternance en IA ? Écris-moi.
               </p>
               <a className="contact-email" href={`mailto:${profile.email}`}>
                 <span>{profile.email}</span>

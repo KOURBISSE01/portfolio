@@ -4,7 +4,7 @@
 
 Source: https://github.com/zickrian/motionfolio
 
-The hero's large outlined typography, lime-accented visual direction and the animated skills strip are adapted from `src/components/HeroSection.jsx` and `src/components/MarqueeBanner.jsx`. The adaptation uses the portfolio's existing React 18/Vite setup and CSS/IntersectionObserver animations; it does not include MotionFolio's AI assistant, example projects, résumé or personal information.
+The animated skills strip is adapted from `src/components/MarqueeBanner.jsx`.
 
 MIT License
 
@@ -27,6 +27,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Fonts
+
+Geist, Geist Mono and Silkscreen are distributed via Fontsource under the SIL Open Font License. The license texts are included in `public/fonts/`.
 
 ## Project visuals
 

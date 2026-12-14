@@ -6,40 +6,7 @@ function ProjectCard({ project, media }) {
       aria-labelledby={`title-${project.id}`}
     >
       {project.featured && (
-        <figure className={`project-media project-media-${project.id}`}>
-          {media ? (
-            <img
-              src={media.src}
-              alt={media.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <div className="architecture-diagram">
-              <p className="eyebrow">Schéma d’architecture simplifié</p>
-              <ol>
-                <li>
-                  <span>Interface</span>
-                  <strong>React · Expo</strong>
-                </li>
-                <li>
-                  <span>Orchestration multi-agents</span>
-                  <strong>LangGraph + Gemini</strong>
-                </li>
-                <li>
-                  <span>Services & données</span>
-                  <strong>Node.js · PostgreSQL</strong>
-                </li>
-              </ol>
-              <p className="diagram-languages">
-                العربية · Darija · Français · English
-              </p>
-            </div>
-          )}
-          <figcaption>
-            {media ? media.caption : "NAJDDA · architecture du prototype"}
-          </figcaption>
-        </figure>
+        <img className="project-art" src={`projects/${project.id}-pixel.svg`} width="360" height="144" alt="" loading="lazy" />
       )}
       <div className="project-content">
         <p className="eyebrow project-category">{project.category}</p>
@@ -57,6 +24,24 @@ function ProjectCard({ project, media }) {
           </summary>
           <div>
             <p>{project.description}</p>
+            {media && (
+              <figure>
+                <a href={media.src} target="_blank" rel="noopener noreferrer">
+                  <img src={media.src} alt={media.alt} loading="lazy" />
+                </a>
+                <figcaption>{media.caption}</figcaption>
+              </figure>
+            )}
+            {project.id === "najdda" && (
+              <figure>
+                <figcaption>NAJDDA · Architecture simplifiée</figcaption>
+                <ol>
+                  <li>Interface · React et Expo</li>
+                  <li>Orchestration multi-agents · LangGraph et Gemini</li>
+                  <li>Services et données · Node.js et PostgreSQL</li>
+                </ol>
+              </figure>
+            )}
             <ul>
               {project.highlights.map((item) => (
                 <li key={item}>{item}</li>

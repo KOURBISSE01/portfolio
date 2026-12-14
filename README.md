@@ -9,7 +9,7 @@ Portfolio professionnel de **Aymane KOURBISSE**, développeur IA & applications 
 - NutriVision : deuxième place au hackathon Build with Gemma 2026.
 - NAJDDA : participation au hackathon GoMyCode × NVIDIA.
 - LUNAPOLE : projet NASA Space Apps Challenge 2026, défi CLPS Lunar Mission Browser.
-- Quatre autres projets en prévision, RAG, automatisation et développement mobile.
+- Assistant WhatsApp FSBM, Marchés du Maroc, BraTS, prévision de la qualité de l’air, automatisation et développement mobile.
 - Formation, stack technique et liens de contact vérifiés.
 
 Les textes et liens sont centralisés dans `src/data/portfolio.js`. Les médias sont déclarés dans `src/App.jsx` et stockés dans `public/`. Les visuels distinguent capture de démonstration, carte scientifique et schéma d’architecture.
@@ -22,7 +22,7 @@ Les textes et liens sont centralisés dans `src/data/portfolio.js`. Les médias 
 
 ## Template et licences
 
-Direction visuelle et bandeau de compétences adaptés de [MotionFolio](https://github.com/zickrian/motionfolio), sous licence MIT, sans importer son contenu d’exemple ni son assistant IA. Aucun secret ou clé API n’est nécessaire au portfolio.
+Le bureau de Casablanca et les cartes en pixel art reprennent l’identité du [profil GitHub](https://github.com/KOURBISSE01). Le bandeau de compétences est adapté de [MotionFolio](https://github.com/zickrian/motionfolio), sous licence MIT.
 
 Les attributions et la provenance des médias sont conservées dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

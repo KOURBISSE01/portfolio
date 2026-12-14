@@ -93,7 +93,7 @@ export const projects = [
     category: "IA · Nutrition",
     event: "Build with Gemma 2026 · 2e place",
     summary:
-      "Assistant nutritionnel multi-agents : détection de 70 catégories de plats marocains avec YOLOv8, analyse par Gemma 4B et recommandations contextualisées.",
+      "Sur une photo, YOLOv8 reconnaît 70 catégories de plats marocains. Gemma explique ensuite leur apport nutritionnel.",
     description:
       "Prototype d’assistant nutritionnel qui combine la détection de plats marocains, l’analyse par Gemma 4B et des recommandations tenant compte de conditions de santé.",
     stack: [
@@ -138,35 +138,9 @@ export const projects = [
       "Automatisations SOS et WhatsApp avec n8n.",
     ],
     source: "https://github.com/BLD933/najdda",
-    featured: true,
+    featured: false,
     notice:
       "Prototype d’assistance ; ce projet n’est pas un service clinique certifié.",
-  },
-  {
-    id: "lunapole",
-    title: "LUNAPOLE",
-    category: "Sciences spatiales · Visualisation",
-    event: "NASA Space Apps Challenge 2026 · défi CLPS Lunar Mission Browser",
-    summary:
-      "Prototype de planification de l’éclairement solaire et de la visibilité de la Terre au pôle Sud lunaire.",
-    description:
-      "Outil de visualisation explorant quand le Soleil et la Terre sont au-dessus de l’horizon local au pôle Sud lunaire, à partir des données LOLA et des calculs NAIF/SPICE.",
-    stack: [
-      "Python",
-      "NumPy",
-      "SpiceyPy",
-      "Rasterio",
-      "JavaScript",
-      "Three.js",
-    ],
-    highlights: [
-      "Prise en compte de la topographie, de la courbure lunaire et de la libration.",
-      "Analyse de l’horizon local et de la visibilité de la Terre.",
-      "Application de démonstration pour le défi CLPS Lunar Mission Browser.",
-    ],
-    source: "https://github.com/nasa-space-apps-2026/lunapole",
-    featured: true,
-    notice: "Prototype de démonstration, pas un logiciel de vol.",
   },
   {
     id: "air-quality",
@@ -189,11 +163,11 @@ export const projects = [
   },
   {
     id: "fsbm",
-    title: "Chatbot WhatsApp · FSBM",
+    title: "WhatsApp FSBM",
     category: "Chatbot · RAG",
     event: "Projet de fin d’études · FSBM",
     summary:
-      "Assistant conversationnel pour les questions académiques et les informations de la vie universitaire.",
+      "Sur WhatsApp, les étudiants posent leurs questions et reçoivent une réponse tirée des pages de la faculté.",
     description:
       "Chatbot WhatsApp basé sur Rasa et un pipeline RAG pour retrouver des informations sur les formations, départements et actualités de la faculté.",
     stack: [
@@ -210,6 +184,44 @@ export const projects = [
       "Informations issues d’une base de connaissances universitaire.",
     ],
     source: "https://github.com/KOURBISSE01/Chatbot-Intelligent-WhatsApp-FSBM",
+    featured: true,
+  },
+  {
+    id: "lunapole",
+    title: "LUNAPOLE",
+    category: "Sciences spatiales · Visualisation",
+    event: "NASA Space Apps Challenge 2026",
+    summary: "Notre carte montre quand le Soleil et la Terre sont visibles au-dessus du relief du pôle Sud lunaire.",
+    description: "Pour le défi CLPS Lunar Mission Browser, nous avons combiné les données topographiques LOLA et les éphémérides NAIF/SPICE pour calculer l’horizon local.",
+    stack: ["Python", "NumPy", "SpiceyPy", "Rasterio", "JavaScript", "Three.js"],
+    highlights: ["Prise en compte du relief, de la courbure lunaire et de la libration.", "Analyse de l’ensoleillement et de la visibilité de la Terre."],
+    source: "https://github.com/nasa-space-apps-2026/lunapole",
+    featured: true,
+    notice: "Prototype de démonstration, pas un logiciel de vol.",
+  },
+  {
+    id: "marche-maroc",
+    title: "Marchés du Maroc",
+    category: "Machine Learning · Immobilier et automobile",
+    event: "",
+    summary: "Deux modèles estiment les prix affichés sur les annonces automobiles et immobilières au Maroc.",
+    description: "L’application Streamlit permet de comparer les annonces par ville, de repérer les données atypiques et de visualiser les facteurs qui influencent chaque estimation.",
+    stack: ["Python", "scikit-learn", "DBSCAN", "Streamlit", "Docker"],
+    highlights: ["Modèles distincts pour les deux marchés.", "Audit des données et détection des doublons.", "Évaluation sur un jeu de test réservé."],
+    source: "https://github.com/KOURBISSE01/marche-maroc",
+    featured: false,
+  },
+  {
+    id: "brats",
+    title: "BraTS Tumor Agent",
+    category: "Vision 3D · Recherche",
+    event: "",
+    summary: "Extraction de 11 biomarqueurs à partir de segmentations 3D d’IRM cérébrales et génération d’un rapport sourcé.",
+    description: "Le prototype associe des mesures sur les volumes segmentés à une recherche documentaire pour produire un rapport de recherche.",
+    stack: ["Python", "NumPy", "Pydantic", "RAG", "MCP"],
+    highlights: ["Mesures calculées sur les segmentations BraTS 2023.", "Recherche de passages pertinents avec BM25."],
+    notice: "Prototype de recherche sans usage clinique.",
+    source: "https://github.com/KOURBISSE01/brats-tumor-agent",
     featured: false,
   },
   {
